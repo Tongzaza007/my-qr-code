@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR LINE</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FDFCF0; /* สีครีมสบายตา */
+            overflow: hidden; 
+            font-family: sans-serif;
+        }
+
+        #dvd-qr {
+            position: absolute;
+            width: 250px; 
+            height: auto; 
+            border: 5px solid #FFB7B2; /* ขอบสีเริ่มต้น */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            display: none; /* ซ่อนก่อนโหลดเสร็จ */
+        }
+    </style>
+</head>
+<body>
+
+    <img id="dvd-qr" src="1312.jpg" alt="QR Code">
+
+    <script>
+        const dvd = document.getElementById('dvd-qr');
+        let speed = 15; 
+        
+        let speedX = speed; 
+        let speedY = speed; 
+
+        let x = 0;
+        let y = 0;
+        let dvdWidth;
+        let dvdHeight;
+
+        const pastelColors = [
+            '#FFB7B2', '#FFDAC1', '#E2F0CB', '#B5EAD7', 
+            '#C7CEFF', '#F9E2F9', '#FFFFD1', '#D5AAFF'
+        ];
+        window.onload = function() {
+            dvd.style.display = 'block'; // แสดงรูปเมื่อโหลดเสร็จ
+            dvdWidth = dvd.offsetWidth;
+            dvdHeight = dvd.offsetHeight;
+            // สุ่มตำแหน่งเริ่มต้น
+            x = Math.random() * (window.innerWidth - dvdWidth);
+            y = Math.random() * (window.innerHeight - dvdHeight);
+            
+            if (x < 0) x = 0;
+            if (y < 0) y = 0;
+
+            dvd.style.left = x + 'px';
+            dvd.style.top = y + 'px';
+
+            animate();
+        };
+
+        function animate() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            x += speedX;
+            y += speedY;
+
+            // ชนขอบขวา หรือ ซ้าย
+            if (x + dvdWidth >= windowWidth) {
+                x = windowWidth - dvdWidth;
+                speedX = -Math.abs(speedX); // เด้งกลับซ้าย
+                changeColor();
+            } else if (x <= 0) {
+                x = 0;
+                speedX = Math.abs(speedX); // เด้งไปขวา
+                changeColor();
+            }
+
+            // ชนขอบล่าง หรือ บน
+            if (y + dvdHeight >= windowHeight) {
+                y = windowHeight - dvdHeight;
+                speedY = -Math.abs(speedY); // เด้งขึ้นบน
+                changeColor();
+            } else if (y <= 0) {
+                y = 0;
+                speedY = Math.abs(speedY); // เด้งลงล่าง
+                changeColor();
+            }
+
+            dvd.style.left = x + 'px';
+            dvd.style.top = y + 'px';
+
+            requestAnimationFrame(animate);
+        }
+
+        function changeColor() {
+            const randomColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+            dvd.style.borderColor = randomColor;
+        }
+
+        window.addEventListener('resize', () => {
+             const w = window.innerWidth;
+             const h = window.innerHeight;
+             if (!dvdWidth) dvdWidth = 250; 
+             if (!dvdHeight) dvdHeight = 250;
+
+             if (x + dvdWidth > w) x = w - dvdWidth;
+             if (y + dvdHeight > h) y = h - dvdHeight;
+        });
+
+    </script>
+</body>
+</html>
